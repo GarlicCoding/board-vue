@@ -1,0 +1,151 @@
+:root {
+  --line: #dcdcdc;
+  --line2: #eee;
+  --head: #f7f7f7;
+  --text: #333;
+  --muted: #888;
+  --point: #3a5bc7;
+  --point-dark: #2f4ca8;
+  --new: #e8453c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #f2f3f5;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 레이아웃 ---------- */
+#container { display: grid; grid-template-columns: 200px 1fr; gap: 20px; margin: 20px auto; }
+.content { background: #fff; border: 1px solid var(--line); padding: 22px 24px 30px; min-width: 0; }
+
+/* ---------- 게시판 공통 ---------- */
+.bo-title {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+  border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 10px;
+}
+.bo-title h2 { font-size: 20px; }
+.bo-title span { font-size: 12px; color: var(--muted); }
+.bo-cate { display: flex; gap: 4px; flex-wrap: wrap; margin: 12px 0; }
+.bo-cate button { border: 1px solid var(--line); background: #fff; padding: 3px 12px; font-size: 13px; }
+.bo-cate button.on { background: var(--point); border-color: var(--point); color: #fff; }
+.bo-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  font-size: 12px; color: var(--muted); margin-bottom: 6px;
+}
+.bo-top .link-btn { color: var(--point); }
+
+.badge {
+  display: inline-block; font-size: 11px; padding: 0 5px; border-radius: 2px;
+  margin-right: 4px; vertical-align: 1px; color: #fff; line-height: 1.6;
+}
+.b-notice { background: var(--point); }
+.b-new { background: var(--new); font-size: 10px; margin-left: 4px; }
+.cate-label { color: var(--point); margin-right: 4px; }
+.cmt { color: var(--new); font-size: 12px; margin-left: 4px; font-weight: 700; }
+.file { font-size: 12px; margin-left: 4px; }
+
+/* ---------- 목록 ---------- */
+table.list { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.list th {
+  background: var(--head); border-top: 1px solid #999; border-bottom: 1px solid var(--line);
+  padding: 9px 4px; font-weight: 500; font-size: 13px;
+}
+.list td { border-bottom: 1px solid var(--line2); padding: 9px 4px; text-align: center; font-size: 13px; color: #666; }
+.list td.subj { text-align: left; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list td.empty { padding: 50px; color: var(--muted); }
+.list tr:hover td { background: #fafbff; }
+.list tr.notice td { background: #f6f8ff; }
+.col-num { width: 60px; }
+.col-name { width: 100px; }
+.col-date { width: 90px; }
+.col-hit { width: 60px; }
+
+.pg { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: 22px 0; }
+.pg button { min-width: 30px; height: 30px; border: 1px solid var(--line); background: #fff; font-size: 13px; }
+.pg button.on { background: #333; border-color: #333; color: #fff; font-weight: 700; }
+.pg button:disabled { color: #ccc; cursor: default; }
+
+.bo-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sch { display: flex; gap: 4px; flex-wrap: wrap; }
+.sch select, .sch input { border: 1px solid var(--line); padding: 5px 8px; background: #fff; }
+
+.btn {
+  display: inline-block; border: 1px solid #bbb; background: #fff; padding: 6px 14px;
+  font-size: 13px; line-height: 1.5;
+}
+.btn:hover { text-decoration: none; background: #f5f5f5; }
+.btn-p { background: var(--point); border-color: var(--point); color: #fff; }
+.btn-p:hover { background: var(--point-dark); }
+.btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* ---------- 보기 ---------- */
+.view-head { border-top: 2px solid #333; border-bottom: 1px solid var(--line); padding: 14px 4px; }
+.view-head h3 { font-size: 18px; word-break: break-all; }
+.view-info { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.view-file { background: var(--head); border-bottom: 1px solid var(--line); padding: 10px 12px; font-size: 13px; }
+.view-file a { color: var(--point); }
+.view-file .size { color: #999; }
+.view-body {
+  padding: 30px 6px 40px; min-height: 200px; white-space: pre-wrap; word-break: break-all;
+  line-height: 1.85; font-size: 15px;
+}
+.view-btns { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
+.cmts { margin-top: 30px; }
+.cmts h4 { font-size: 14px; margin-bottom: 8px; }
+.cmt-item { border-top: 1px solid var(--line2); padding: 10px 4px; font-size: 13px; }
+.cmt-item b { margin-right: 8px; }
+.cmt-item .meta { color: var(--muted); font-size: 12px; }
+.cmt-item .meta button { border: 0; background: none; color: var(--muted); font-size: 12px; }
+.cmt-item .meta button:hover { text-decoration: underline; }
+.cmt-item .msg { white-space: pre-wrap; word-break: break-all; }
+.cmt-item.empty { color: #999; }
+.cmt-form { display: flex; gap: 6px; margin-top: 10px; }
+.cmt-form input { border: 1px solid var(--line); padding: 8px; min-width: 0; }
+.cmt-form input.n { width: 110px; }
+.cmt-form input.m { flex: 1; }
+.nav-posts { margin-top: 30px; }
+.nav-posts td:first-child { width: 80px; }
+
+/* ---------- 쓰기 ---------- */
+table.form { width: 100%; border-collapse: collapse; border-top: 2px solid #333; }
+.form th {
+  width: 110px; background: var(--head); text-align: left; padding: 10px 14px;
+  border-bottom: 1px solid var(--line); font-weight: 500; font-size: 13px; vertical-align: top;
+}
+.form th .req { color: var(--new); margin-left: 2px; }
+.form td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.form input[type='text'], .form select, .form textarea { border: 1px solid var(--line); padding: 6px 8px; width: 100%; background: #fff; }
+.form .invalid { border-color: var(--new) !important; }
+.form textarea { min-height: 280px; resize: vertical; }
+.form .short { max-width: 200px; }
+.form .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.form .err { font-size: 12px; color: var(--new); margin-top: 4px; }
+.form .inline-label { margin-left: 12px; font-size: 13px; }
+.form-btns { margin-top: 18px; display: flex; justify-content: center; gap: 6px; }
+.err-text { font-size: 12px; color: var(--new); margin-top: 6px; }
+
+.message-box { text-align: center; padding: 60px 10px; color: var(--muted); }
+.message-box p { margin-bottom: 16px; }
+
+@media (max-width: 800px) {
+  #container { grid-template-columns: 1fr; margin: 12px auto; }
+  #container aside { display: none; }
+  .content { padding: 16px 14px 24px; }
+  .col-name, .col-hit, .list .c-name, .list .c-hit { display: none; }
+  .bo-title { flex-direction: column; align-items: flex-start; }
+  .form th { width: 80px; padding: 10px; }
+  .cmt-form { flex-wrap: wrap; }
+  .cmt-form input.n { width: 100%; }
+}
